@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinimalVideo - Clean Video Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">MinimalVideo</div>
+            <nav class="nav">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Tutorial</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Video Preview Section -->
+            <section class="editor-section">
+                <div class="preview-area">
+                    <video id="videoPlayer" controls>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="upload-prompt" id="uploadPrompt">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drop your video here or click to upload</p>
+                        <input type="file" id="videoInput" accept="video/*" hidden>
+                    </div>
+                </div>
+
+                <!-- Controls Section -->
+                <div class="controls-section">
+                    <div class="control-group">
+                        <label>Volume</label>
+                        <input type="range" id="volumeControl" min="0" max="100" value="100" class="slider">
+                        <span id="volumeValue">100%</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Speed</label>
+                        <select id="speedControl" class="select-control">
+                            <option value="0.5">0.5x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2x</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Brightness</label>
+                        <input type="range" id="brightnessControl" min="0" max="200" value="100" class="slider">
+                        <span id="brightnessValue">100%</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Contrast</label>
+                        <input type="range" id="contrastControl" min="0" max="200" value="100" class="slider">
+                        <span id="contrastValue">100%</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="trimBtn">✂️ Trim</button>
+                    <button class="btn btn-primary" id="rotateBtn">🔄 Rotate</button>
+                    <button class="btn btn-primary" id="downloadBtn">⬇️ Download</button>
+                    <button class="btn btn-secondary" id="resetBtn">Reset</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 MinimalVideo. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Trim Modal -->
+    <div class="modal" id="trimModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Trim Video</h2>
+                <button class="close-btn" id="closeTrimModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="trim-control-group">
+                    <label>Start Time (seconds)</label>
+                    <input type="number" id="trimStart" min="0" value="0" class="input-field">
+                </div>
+                <div class="trim-control-group">
+                    <label>End Time (seconds)</label>
+                    <input type="number" id="trimEnd" min="0" value="0" class="input-field">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelTrimBtn">Cancel</button>
+                <button class="btn btn-primary" id="applyTrimBtn">Apply Trim</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
